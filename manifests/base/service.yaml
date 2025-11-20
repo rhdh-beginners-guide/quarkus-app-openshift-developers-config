@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: quarkus-app-openshift-developers
+  labels:
+    app: quarkus-app-openshift-developers
+    backstage.io/kubernetes-id: quarkus-app-openshift-developers
+spec:
+  type: ClusterIP
+  selector:
+    app: quarkus-app-openshift-developers
+  ports:
+    - port: 8080
+      protocol: TCP
+      name: http

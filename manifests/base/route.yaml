@@ -1,0 +1,16 @@
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: quarkus-app-openshift-developers
+  labels:
+    app: quarkus-app-openshift-developers
+    app.kubernetes.io/component: quarkus-app-openshift-developers
+    app.kubernetes.io/instance: quarkus-app-openshift-developers
+spec:
+  to:
+    kind: Service
+    name: quarkus-app-openshift-developers
+    weight: 100
+  port:
+    targetPort: http
+  wildcardPolicy: None

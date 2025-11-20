@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quarkus-app-openshift-developers
+  labels:
+    app: quarkus-app-openshift-developers
+    backstage.io/kubernetes-id: quarkus-app-openshift-developers
+spec:
+  selector:
+    matchLabels:
+      app: quarkus-app-openshift-developers
+  template:
+    metadata:
+      labels:
+        app: quarkus-app-openshift-developers
+        backstage.io/kubernetes-id: quarkus-app-openshift-developers
+    spec:
+      containers:
+        - name: quarkus-app-openshift-developers
+          image: CHANGE_ME
+          ports:
+            - containerPort: 8080
+              name: http
+          resources:
+            limits:
+              cpu: 1
+              memory: 1024Mi
